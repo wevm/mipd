@@ -73,10 +73,9 @@ export function createStore(): Store {
       return listeners
     },
     clear() {
-      listeners.forEach((listener) =>
-        listener([], { removed: [...providerDetails] }),
-      )
+      const removed = [...providerDetails]
       providerDetails = []
+      listeners.forEach((listener) => listener([], { removed }))
     },
     destroy() {
       this.clear()
