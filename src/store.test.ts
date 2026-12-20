@@ -394,3 +394,28 @@ describe('createStore', () => {
     `)
   })
 })
+
+describe('clear', () => {
+  test('updates store state before notifying listeners', () => {
+    const store = createStore()
+    announceProvider({
+      info: {
+        icon: 'data:image/svg+xml,<svg width="32px" height="32px" viewBox="0 0 32 32"/>',
+        name: 'Example Wallet',
+        rdns: 'org.example',
+        uuid: '350670db-19fa-4704-a166-e52e178b59d2',
+      },
+      provider: '<EIP1193Provider_1>' as any,
+    })
+
+    let observedInListener: readonly unknown[] | undefined
+    store.subscribe(() => {
+      observedInListener = store.getProviders()
+    })
+
+    store.clear()
+    expect(observedInListener).toEqual([])
+    expect(store.getProviders()).toEqual([])
+    store.destroy()
+  })
+})
